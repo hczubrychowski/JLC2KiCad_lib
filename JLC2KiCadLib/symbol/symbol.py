@@ -20,6 +20,7 @@ supported_value_types = [
     "Frequency",
 ]  # define which attribute/value from JLCPCB/LCSC will be added in the "value" field
 
+user_agent = {"User-Agent" : "curl/8.7.1"}
 
 def create_symbol(
     symbol_component_uuid,
@@ -40,7 +41,10 @@ def create_symbol(
 
     ComponentName = ""
     for component_uuid in symbol_component_uuid:
-        response = requests.get(f"https://easyeda.com/api/components/{component_uuid}")
+        response = requests.get(
+            f"https://easyeda.com/api/components/{component_uuid}",
+            headers = user_agent
+        )
         if response.status_code == requests.codes.ok:
             data = json.loads(response.content.decode())
         else:

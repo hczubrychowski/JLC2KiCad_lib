@@ -10,6 +10,7 @@ wrl_header = """#VRML V2.0 utf8
 #for more info see https://github.com/TousstNicolas/JLC2KICAD_lib
 """
 
+user_agent = {"User-Agent" : "curl/8.7.1"}
 
 def mil2mm(data):
     return float(data) / 3.937
@@ -31,7 +32,8 @@ def get_StepModel(
     # and points to the bucket containing the step files.
 
     response = requests.get(
-        f"https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/{component_uuid}"
+        f"https://modules.easyeda.com/qAxj6KHrDKw4blvCG8QJPs7Y/{component_uuid}",
+        headers=user_agent
     )
 
     if response.status_code != requests.codes.ok:
@@ -92,7 +94,8 @@ def get_WrlModel(
     logging.info("Creating WRL model ...")
 
     response = requests.get(
-        f"https://easyeda.com/analyzer/api/3dmodel/{component_uuid}"
+        f"https://easyeda.com/analyzer/api/3dmodel/{component_uuid}",
+        headers=user_agent
     )
     if response.status_code == requests.codes.ok:
         text = response.content.decode()
